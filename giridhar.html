@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giridhar Golla | Portfolio</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        teal: {
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'Fira Code', monospace; }
+        ::selection { background-color: rgba(45, 212, 191, 0.3); color: inherit; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #1e293b; }
+        ::-webkit-scrollbar-thumb:hover { background: #14b8a6; }
+        .dark ::-webkit-scrollbar-thumb:hover { background: #2dd4bf; }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Delay utility classes for staggered animations */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700 dark:bg-slate-950 dark:text-slate-300 antialiased transition-colors duration-300">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 hover:scale-105 transition-transform duration-300">
+                    <a href="#about" class="font-bold text-2xl tracking-wider text-teal-600 dark:text-teal-400 font-mono">
+                        GG.
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="flex items-baseline space-x-8 mr-4">
+                        <a href="#about" class="hover:text-teal-600 dark:hover:text-teal-400 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-md text-sm font-medium transition-colors relative group">
+                            About
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-500 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <a href="#skills" class="hover:text-teal-600 dark:hover:text-teal-400 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-md text-sm font-medium transition-colors relative group">
+                            Skills
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-500 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <a href="#experience" class="hover:text-teal-600 dark:hover:text-teal-400 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-md text-sm font-medium transition-colors relative group">
+                            Experience
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-500 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <a href="#projects" class="hover:text-teal-600 dark:hover:text-teal-400 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-md text-sm font-medium transition-colors relative group">
+                            Projects
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-500 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <a href="#education" class="hover:text-teal-600 dark:hover:text-teal-400 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-md text-sm font-medium transition-colors relative group">
+                            Education
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-teal-500 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                    </div>
+                    
+                    <!-- Theme Toggle Button -->
+                    <button id="theme-toggle" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors focus:outline-none">
+                        <i id="theme-toggle-dark-icon" class="hidden fa-solid fa-moon text-lg"></i>
+                        <i id="theme-toggle-light-icon" class="hidden fa-solid fa-sun text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button & Theme toggle -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button id="theme-toggle-mobile" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition-colors focus:outline-none">
+                        <i id="theme-toggle-dark-icon-mobile" class="hidden fa-solid fa-moon text-lg"></i>
+                        <i id="theme-toggle-light-icon-mobile" class="hidden fa-solid fa-sun text-lg"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-white focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="mobile-link block hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-md text-base font-medium transition-colors">About</a>
+                <a href="#skills" class="mobile-link block hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-md text-base font-medium transition-colors">Skills</a>
+                <a href="#experience" class="mobile-link block hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-md text-base font-medium transition-colors">Experience</a>
+                <a href="#projects" class="mobile-link block hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-md text-base font-medium transition-colors">Projects</a>
+                <a href="#education" class="mobile-link block hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-2 rounded-md text-base font-medium transition-colors">Education</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16 overflow-hidden">
+        
+        <!-- Hero Section -->
+        <section id="about" class="min-h-[90vh] flex items-center bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 transition-colors duration-300">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+                <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+                    
+                    <!-- Text Content -->
+                    <div class="space-y-6 flex-1 reveal">
+                        <p class="text-teal-600 dark:text-teal-400 font-mono text-lg font-medium">Hi, my name is</p>
+                        <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                            Giridhar Golla.
+                        </h1>
+                        <h2 class="text-3xl md:text-5xl font-bold text-slate-600 dark:text-slate-400 mt-2">
+                            I build intelligent applications.
+                        </h2>
+                        <p class="max-w-xl text-lg text-slate-600 dark:text-slate-400 leading-relaxed pt-4">
+                            Innovative Computer Science Engineering student with hands-on experience in full-stack web, mobile, and AI-based applications. Skilled in Flutter, Firebase, Python, and cloud platforms. Strong problem-solving abilities and a passion for building scalable solutions.
+                        </p>
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                            <i class="fa-solid fa-location-dot text-teal-500"></i> Amaravati, Andhra Pradesh
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-4 pt-8">
+                            <a href="https://github.com/GollaGiridhar" target="_blank" class="flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-white rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow transition-all hover:border-teal-500 dark:hover:border-teal-400 group">
+                                <i class="fa-brands fa-github text-xl group-hover:text-teal-500 transition-colors"></i> GitHub
+                            </a>
+                            <a href="https://linkedin.com/in/giridhar-golla" target="_blank" class="flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-white rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow transition-all hover:border-teal-500 dark:hover:border-teal-400 group">
+                                <i class="fa-brands fa-linkedin text-xl text-[#0A66C2] dark:text-[#0A66C2] group-hover:text-teal-500 transition-colors"></i> LinkedIn
+                            </a>
+                            <a href="mailto:gollagiridhar2005@gmail.com" class="flex items-center gap-2 px-6 py-3 bg-teal-50 dark:bg-teal-500/10 text-teal-700 dark:text-teal-400 hover:bg-teal-100 dark:hover:bg-teal-500/20 rounded-lg border border-teal-200 dark:border-teal-500/50 transition-all font-medium">
+                                <i class="fa-regular fa-envelope text-xl"></i> Get In Touch
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Profile Image / Graphic -->
+                    <div class="flex-shrink-0 relative reveal delay-200">
+                        <!-- Blob Background Effect -->
+                        <div class="absolute top-0 -left-4 w-72 h-72 bg-teal-400 rounded-full mix-blend-multiply filter blur-2xl opacity-30 dark:opacity-20 animate-blob"></div>
+                        <div class="absolute top-0 -right-4 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-2xl opacity-30 dark:opacity-20 animate-blob animation-delay-2000"></div>
+                        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-2xl opacity-30 dark:opacity-20 animate-blob animation-delay-4000"></div>
+                        
+                        <!-- Image Container -->
+                        <div class="relative group">
+                            <!-- Image Frame/Border -->
+                            <div class="absolute -inset-1 bg-gradient-to-r from-teal-400 to-blue-500 rounded-full blur opacity-25 group-hover:opacity-60 transition duration-500"></div>
+                            
+                            <!-- 
+                              !!! REPLACE THIS IMAGE SOURCE WITH YOUR ACTUAL PHOTO !!!
+                              Change src="YOUR_PHOTO_LINK_HERE.jpg" to the URL or path of your profile picture 
+                            -->
+                            <img src="C:\Users\madhu lekha\OneDrive\Pictures\Saved Pictures\WhatsApp Image 2026-04-22 at 11.45.09.jpeg"
+                                 alt="Giridhar Golla" 
+                                 class="relative w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-white dark:border-slate-900 shadow-xl transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 bg-white dark:bg-slate-900 transition-colors duration-300">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-4 mb-12 reveal">
+                    <i class="fa-solid fa-code text-teal-500 dark:text-teal-400 text-2xl"></i>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Technical Skills</h2>
+                    <div class="h-px bg-slate-200 dark:bg-slate-700 flex-grow ml-4"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Programming -->
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-slate-600 hover:shadow-md dark:hover:shadow-none transition-all duration-300 hover:-translate-y-1 reveal">
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center"><i class="fa-solid fa-terminal mr-3 text-teal-500"></i>Programming</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Python</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Dart</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">JavaScript</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">SQL</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">HTML/CSS</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">C++</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Frameworks -->
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-slate-600 hover:shadow-md dark:hover:shadow-none transition-all duration-300 hover:-translate-y-1 reveal delay-100">
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center"><i class="fa-solid fa-layer-group mr-3 text-teal-500"></i>Frameworks</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Flutter</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Firebase</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">MongoDB</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">REST APIs</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Node.js</span>
+                        </div>
+                    </div>
+
+                    <!-- Cloud -->
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-slate-600 hover:shadow-md dark:hover:shadow-none transition-all duration-300 hover:-translate-y-1 reveal delay-200">
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center"><i class="fa-solid fa-cloud mr-3 text-teal-500"></i>Cloud & Tools</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">AWS (EC2, S3)</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Docker</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Git & GitHub</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Android Studio</span>
+                        </div>
+                    </div>
+
+                    <!-- AI/ML -->
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-slate-600 hover:shadow-md dark:hover:shadow-none transition-all duration-300 hover:-translate-y-1 reveal">
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center"><i class="fa-solid fa-brain mr-3 text-teal-500"></i>AI & ML</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Scikit-learn</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">TensorFlow (Basics)</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">NLP</span>
+                        </div>
+                    </div>
+
+                    <!-- Core Areas -->
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-slate-600 hover:shadow-md dark:hover:shadow-none transition-all duration-300 hover:-translate-y-1 md:col-span-2 lg:col-span-2 reveal delay-100">
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center"><i class="fa-solid fa-book-open mr-3 text-teal-500"></i>Core Areas</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Data Structures & Algorithms</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Object-Oriented Programming</span>
+                            <span class="px-3 py-1 bg-white dark:bg-slate-950 text-teal-700 dark:text-teal-300 text-sm font-medium rounded-full border border-teal-200 dark:border-teal-500/20 shadow-sm">Web & Mobile Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-24 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-4 mb-16 reveal">
+                    <i class="fa-solid fa-briefcase text-teal-500 dark:text-teal-400 text-2xl"></i>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Experience</h2>
+                    <div class="h-px bg-slate-200 dark:bg-slate-700 flex-grow ml-4"></div>
+                </div>
+
+                <div class="space-y-12 reveal delay-100">
+                    <!-- Job Item -->
+                    <div class="relative pl-8 md:pl-0">
+                        <!-- Timeline line -->
+                        <div class="hidden md:block absolute left-[150px] top-2 bottom-[-50px] w-px bg-slate-300 dark:bg-slate-800"></div>
+                        
+                        <div class="md:grid md:grid-cols-[150px_1fr] gap-8 items-start relative group">
+                            <div class="text-sm font-mono text-slate-500 dark:text-slate-400 mb-2 md:mb-0 pt-1 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                                May 2024 - Present
+                            </div>
+                            <div class="relative bg-white dark:bg-slate-900/50 p-8 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-teal-300 dark:hover:border-slate-600">
+                                <!-- Timeline dot -->
+                                <div class="hidden md:block absolute -left-[53px] top-4 w-3 h-3 bg-teal-500 rounded-full ring-4 ring-slate-50 dark:ring-slate-950 group-hover:ring-teal-100 dark:group-hover:ring-teal-900 transition-all"></div>
+                                
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Mobile App Development Intern</h3>
+                                <p class="text-teal-600 dark:text-teal-400 font-semibold mb-4">Corizo</p>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start gap-3 text-slate-600 dark:text-slate-400">
+                                        <i class="fa-solid fa-angle-right text-teal-500 mt-1"></i>
+                                        <span>Built Android applications using Flutter with Firebase Authentication and Firestore.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3 text-slate-600 dark:text-slate-400">
+                                        <i class="fa-solid fa-angle-right text-teal-500 mt-1"></i>
+                                        <span>Improved UI performance, increasing daily active users by 20%.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3 text-slate-600 dark:text-slate-400">
+                                        <i class="fa-solid fa-angle-right text-teal-500 mt-1"></i>
+                                        <span>Optimized database structure, reducing backend latency by 30%.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3 text-slate-600 dark:text-slate-400">
+                                        <i class="fa-solid fa-angle-right text-teal-500 mt-1"></i>
+                                        <span>Worked in Agile sprints, code reviews, and cross-functional teams.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 bg-white dark:bg-slate-900 transition-colors duration-300">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center gap-4 mb-16 reveal">
+                    <i class="fa-solid fa-folder-open text-teal-500 dark:text-teal-400 text-2xl"></i>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Key Projects</h2>
+                    <div class="h-px bg-slate-200 dark:bg-slate-700 flex-grow ml-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Project 1 -->
+                    <div class="group bg-slate-50 dark:bg-slate-800/80 rounded-xl p-8 border border-slate-200 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-500/50 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 relative flex flex-col reveal">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="p-3 bg-white dark:bg-slate-900 rounded-lg shadow-sm group-hover:bg-teal-50 dark:group-hover:bg-teal-500/10 transition-colors">
+                                <i class="fa-regular fa-folder-open text-3xl text-teal-600 dark:text-teal-400"></i>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="https://registration-da603.web.app/" target="_blank" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors transform hover:scale-110" title="View Live App">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-2xl"></i>
+                                </a>
+                                <a href="YOUR_GITHUB_LINK_HERE" target="_blank" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors transform hover:scale-110" title="View Source">
+                                    <i class="fa-brands fa-github text-2xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-teal-600 dark:group-hover:text-teal-300 transition-colors">
+                            Registration System
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-6 flex-grow leading-relaxed">
+                            A secure registration platform built to handle 100+ users seamlessly with robust backend integration and data validation.
+                        </p>
+                        <div class="font-mono text-sm text-teal-700 dark:text-teal-400/80 font-medium flex gap-4">
+                            <span>Flutter</span>
+                            <span>Firebase</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="group bg-slate-50 dark:bg-slate-800/80 rounded-xl p-8 border border-slate-200 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-500/50 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 relative flex flex-col reveal delay-100">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="p-3 bg-white dark:bg-slate-900 rounded-lg shadow-sm group-hover:bg-teal-50 dark:group-hover:bg-teal-500/10 transition-colors">
+                                <i class="fa-regular fa-folder-open text-3xl text-teal-600 dark:text-teal-400"></i>
+                            </div>
+                            <a href="https://github.com/GollaGiridhar/tourist" target="_blank" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors transform hover:scale-110" title="View Source">
+                                <i class="fa-brands fa-github text-2xl"></i>
+                            </a>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-teal-600 dark:group-hover:text-teal-300 transition-colors">
+                            Tourist Recommendation App
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-6 flex-grow leading-relaxed">
+                            Smart application offering location and budget-based recommendations along with automated itinerary planning features for travelers.
+                        </p>
+                        <div class="font-mono text-sm text-teal-700 dark:text-teal-400/80 font-medium flex gap-4">
+                            <span>Flutter</span>
+                            <span>REST APIs</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 — Flutter Calculator (replaces College Chatbot) -->
+                    <div class="group bg-slate-50 dark:bg-slate-800/80 rounded-xl p-8 border border-slate-200 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-500/50 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 relative flex flex-col reveal">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="p-3 bg-white dark:bg-slate-900 rounded-lg shadow-sm group-hover:bg-teal-50 dark:group-hover:bg-teal-500/10 transition-colors">
+                                <i class="fa-regular fa-folder-open text-3xl text-teal-600 dark:text-teal-400"></i>
+                            </div>
+                            <a href="https://github.com/GollaGiridhar/caluculator" target="_blank" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors transform hover:scale-110" title="View Source">
+                                <i class="fa-brands fa-github text-2xl"></i>
+                            </a>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-teal-600 dark:group-hover:text-teal-300 transition-colors">
+                            Flutter Calculator
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-6 flex-grow leading-relaxed">
+                            A clean, fully functional calculator app built with Flutter featuring a responsive UI, support for standard arithmetic operations, real-time expression evaluation, and smooth state management using setState.
+                        </p>
+                        <div class="font-mono text-sm text-teal-700 dark:text-teal-400/80 font-medium flex gap-4">
+                            <span>Flutter</span>
+                            <span>Dart</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="group bg-slate-50 dark:bg-slate-800/80 rounded-xl p-8 border border-slate-200 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-500/50 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2 relative flex flex-col reveal delay-100">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="p-3 bg-white dark:bg-slate-900 rounded-lg shadow-sm group-hover:bg-teal-50 dark:group-hover:bg-teal-500/10 transition-colors">
+                                <i class="fa-regular fa-folder-open text-3xl text-teal-600 dark:text-teal-400"></i>
+                            </div>
+                            <a href="https://github.com/GollaGiridhar/pneumonia" target="_blank" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors transform hover:scale-110" title="View Source">
+                                <i class="fa-brands fa-github text-2xl"></i>
+                            </a>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-teal-600 dark:group-hover:text-teal-300 transition-colors">
+                            Pneumonia Detection
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-400 mb-6 flex-grow leading-relaxed">
+                            Developed a machine learning model to accurately detect pneumonia from chest X-ray images, leveraging deep learning for medical image analysis.
+                        </p>
+                        <div class="font-mono text-sm text-teal-700 dark:text-teal-400/80 font-medium flex flex-wrap gap-4">
+                            <span>Python</span>
+                            <span>Machine Learning</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Education, Certs & Achievements Section -->
+        <section id="education" class="py-24 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-16">
+                    
+                    <!-- Left Column: Education -->
+                    <div class="reveal">
+                        <div class="flex items-center gap-4 mb-8">
+                            <i class="fa-solid fa-graduation-cap text-teal-500 dark:text-teal-400 text-2xl"></i>
+                            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Education</h2>
+                        </div>
+                        <div class="space-y-6">
+                            <!-- Degree -->
+                            <div class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-slate-200 dark:border-slate-800 border-l-4 border-l-teal-500 shadow-sm relative hover:shadow-md transition-shadow">
+                                <div class="absolute top-6 right-6 text-slate-400 dark:text-slate-500 font-mono text-sm bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded">2023 - 2027</div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white pr-24">B.Tech in Computer Science</h3>
+                                <p class="text-slate-600 dark:text-slate-400 mt-1">Amrita Vishwa Vidyapeetham, Amaravati</p>
+                                <p class="text-teal-600 dark:text-teal-400 font-mono mt-3 text-sm font-semibold">CGPA: 8.55</p>
+                            </div>
+                            
+                            <!-- 12th -->
+                            <div class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-slate-200 dark:border-slate-800 border-l-4 border-l-slate-400 dark:border-l-slate-600 shadow-sm relative hover:shadow-md transition-shadow">
+                                <div class="absolute top-6 right-6 text-slate-400 dark:text-slate-500 font-mono text-sm bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded">2021 - 2023</div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white pr-24">Class 12 (MPC)</h3>
+                                <p class="text-slate-600 dark:text-slate-400 mt-1">Board of Intermediate Education, AP</p>
+                                <p class="text-slate-500 dark:text-slate-300 font-mono mt-3 text-sm">Percentage: 96.2%</p>
+                            </div>
+
+                            <!-- 10th -->
+                            <div class="bg-white dark:bg-slate-900 p-6 rounded-lg border border-slate-200 dark:border-slate-800 border-l-4 border-l-slate-400 dark:border-l-slate-600 shadow-sm relative hover:shadow-md transition-shadow">
+                                <div class="absolute top-6 right-6 text-slate-400 dark:text-slate-500 font-mono text-sm bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded">2020 - 2021</div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white pr-24">Class 10</h3>
+                                <p class="text-slate-600 dark:text-slate-400 mt-1">Board of Secondary Education, AP</p>
+                                <p class="text-slate-500 dark:text-slate-300 font-mono mt-3 text-sm">Percentage: 98.14%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Certs & Achievements -->
+                    <div class="space-y-12 reveal delay-100">
+                        
+                        <!-- Achievements -->
+                        <div>
+                            <div class="flex items-center gap-4 mb-8">
+                                <i class="fa-solid fa-trophy text-teal-500 dark:text-teal-400 text-2xl"></i>
+                                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Achievements</h2>
+                            </div>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3 bg-white dark:bg-slate-900/80 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-200 dark:hover:border-teal-900 transition-colors">
+                                    <div class="bg-teal-50 dark:bg-teal-500/10 p-2 rounded text-teal-600 dark:text-teal-400 mt-0.5">
+                                        <i class="fa-solid fa-star text-sm"></i>
+                                    </div>
+                                    <span class="text-slate-700 dark:text-slate-300 leading-relaxed">Ranked in the <strong>top 10% of class</strong> for academic excellence.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-white dark:bg-slate-900/80 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-200 dark:hover:border-teal-900 transition-colors">
+                                    <div class="bg-teal-50 dark:bg-teal-500/10 p-2 rounded text-teal-600 dark:text-teal-400 mt-0.5">
+                                        <i class="fa-solid fa-star text-sm"></i>
+                                    </div>
+                                    <span class="text-slate-700 dark:text-slate-300 leading-relaxed"><strong>Finalist</strong> at Hackathon 2024 (Developed an AI-driven solution).</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-white dark:bg-slate-900/80 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-200 dark:hover:border-teal-900 transition-colors">
+                                    <div class="bg-teal-50 dark:bg-teal-500/10 p-2 rounded text-teal-600 dark:text-teal-400 mt-0.5">
+                                        <i class="fa-solid fa-star text-sm"></i>
+                                    </div>
+                                    <span class="text-slate-700 dark:text-slate-300 leading-relaxed">Led a 4-member team to successfully build a full-stack fitness app.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-white dark:bg-slate-900/80 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-200 dark:hover:border-teal-900 transition-colors">
+                                    <div class="bg-teal-50 dark:bg-teal-500/10 p-2 rounded text-teal-600 dark:text-teal-400 mt-0.5">
+                                        <i class="fa-solid fa-star text-sm"></i>
+                                    </div>
+                                    <span class="text-slate-700 dark:text-slate-300 leading-relaxed">Awarded multiple certificates for integrating cloud & ML in academic projects.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Certificates -->
+                        <div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <i class="fa-solid fa-certificate text-teal-500 dark:text-teal-400 text-2xl"></i>
+                                <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Certifications</h2>
+                            </div>
+                            <div class="grid grid-cols-1 gap-3">
+                                <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between group hover:border-teal-300 dark:hover:border-teal-800 transition-colors">
+                                    <span class="text-slate-800 dark:text-slate-200 font-medium">Android App Development</span>
+                                    <span class="text-teal-600 dark:text-teal-400 text-sm font-mono bg-teal-50 dark:bg-slate-800 px-2 py-1 rounded">Corizo '24</span>
+                                </div>
+                                <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between group hover:border-teal-300 dark:hover:border-teal-800 transition-colors">
+                                    <span class="text-slate-800 dark:text-slate-200 font-medium">Git and GitHub Essentials</span>
+                                    <span class="text-slate-500 text-sm font-mono bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded">'23</span>
+                                </div>
+                                <div class="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between group hover:border-teal-300 dark:hover:border-teal-800 transition-colors">
+                                    <span class="text-slate-800 dark:text-slate-200 font-medium">Big Data in Emerging Technologies</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-10 text-center transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-center gap-8 mb-6">
+                <a href="https://github.com/GollaGiridhar" target="_blank" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 text-2xl transition-transform hover:-translate-y-1"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/giridhar-golla-26a646336/" target="_blank" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 text-2xl transition-transform hover:-translate-y-1"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="mailto:gollagiridhar2005@gmail.com" class="text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 text-2xl transition-transform hover:-translate-y-1"><i class="fa-regular fa-envelope"></i></a>
+            </div>
+            <p class="text-slate-500 dark:text-slate-500 font-mono text-sm">
+                Designed & Built by Giridhar Golla &copy; <span id="year"></span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ------------------
+        // Theme Toggle Logic
+        // ------------------
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleBtnMobile = document.getElementById('theme-toggle-mobile');
+        
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+        const darkIconMobile = document.getElementById('theme-toggle-dark-icon-mobile');
+        const lightIconMobile = document.getElementById('theme-toggle-light-icon-mobile');
+
+        // Check Local Storage or System Preference
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+            lightIconMobile.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+            darkIconMobile.classList.remove('hidden');
+        }
+
+        // Toggle Function
+        function toggleTheme() {
+            darkIcon.classList.toggle('hidden');
+            lightIcon.classList.toggle('hidden');
+            darkIconMobile.classList.toggle('hidden');
+            lightIconMobile.classList.toggle('hidden');
+
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleBtnMobile.addEventListener('click', toggleTheme);
+
+        // ------------------
+        // Mobile Menu Logic
+        // ------------------
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // ------------------
+        // Scroll Reveal Animation
+        // ------------------
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Stop observing once revealed
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15, // Trigger when 15% of element is visible
+            rootMargin: "0px 0px -50px 0px" // Trigger slightly before it hits the bottom
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
